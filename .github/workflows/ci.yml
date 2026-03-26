@@ -31,11 +31,15 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure -C Release
+        env:
+          QT_QPA_PLATFORM: offscreen
 
   docs:
     name: Documentation
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 

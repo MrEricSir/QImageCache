@@ -1,5 +1,7 @@
 # QImageCache
 
+[![Unit Tests](https://github.com/MrEricSir/QImageCache/workflows/CI/badge.svg)](https://github.com/MrEricSir/QImageCache/actions)
+
 URL-keyed image disk cache for Qt applications. Saves images downloaded from
 the web to a cache directory using SHA-256 and provides cache eviction as needed
 for stale cache files.
