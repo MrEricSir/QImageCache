@@ -1,0 +1,27 @@
+project = QImageCache
+module = QImageCache
+version = 1.0.0
+
+headerdirs = ../src
+sourcedirs = ../src
+
+headers.fileextensions = "*.h"
+sources.fileextensions = "*.cpp"
+
+documentationinheaders = true
+moduleheader = QImageCache.h
+
+depends = qtcore qtgui
+
+includepaths += ../src \
+                $QT_INSTALL_HEADERS \
+                $QT_INSTALL_HEADERS/QtCore \
+                $QT_INSTALL_HEADERS/QtGui
+
+outputdir = html
+outputformats = HTML
+
+HTML.stylesheets = $QT_INSTALL_DOCS/global/template/style/offline.css
+HTML.headerstyles = " \
+    <link rel=\"stylesheet\" type=\"text/css\" href=\"style/offline.css\" /> \
+"
