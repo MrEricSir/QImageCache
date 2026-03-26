@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE QDOCINDEX>
+<INDEX url="" title="QImageCache Reference Documentation" version="1.0.0" project="QImageCache">
+    <namespace name="" status="active" access="public" module="qimagecache">
+        <class name="QImageCache" href="qimagecache.html" status="active" access="public" location="QImageCache.h" filepath="/home/runner/work/QImageCache/QImageCache/src/QImageCache.h" lineno="78" documented="true" module="QImageCache" brief="Static class for caching images downloaded from the web to disk">
+            <contents name="typical-workflow" title="Typical workflow" level="1"/>
+            <contents name="cache-eviction" title="Cache eviction" level="1"/>
+            <function name="cacheDir" fullname="QImageCache::cacheDir" href="qimagecache.html#cacheDir" status="active" access="public" location="QImageCache.h" filepath="/home/runner/work/QImageCache/QImageCache/src/QImageCache.h" lineno="87" documented="true" meta="plain" static="true" type="QString" signature="QString cacheDir()"/>
+            <function name="evictOlderThan" fullname="QImageCache::evictOlderThan" href="qimagecache.html#evictOlderThan" status="active" access="public" location="QImageCache.h" filepath="/home/runner/work/QImageCache/QImageCache/src/QImageCache.h" lineno="104" documented="true" meta="plain" static="true" type="int" signature="int evictOlderThan(const QDateTime &amp;cutoff)">
+                <parameter type="const QDateTime &amp;" name="cutoff" default=""/>
+            </function>
+            <function name="saveImage" fullname="QImageCache::saveImage" href="qimagecache.html#saveImage" status="active" access="public" location="QImageCache.h" filepath="/home/runner/work/QImageCache/QImageCache/src/QImageCache.h" lineno="96" documented="true" meta="plain" static="true" type="QString" signature="QString saveImage(const QUrl &amp;url, const ImageData &amp;imageData)">
+                <parameter type="const QUrl &amp;" name="url" default=""/>
+                <parameter type="const ImageData &amp;" name="imageData" default=""/>
+            </function>
+        </class>
+        <struct name="ImageData" href="imagedata.html" status="active" access="public" location="ImageData.h" filepath="/home/runner/work/QImageCache/QImageCache/src/ImageData.h" lineno="52" documented="true" module="QImageCache" brief="Contains downloaded image data used by QImageCache">
+            <function name="isValid" fullname="ImageData::isValid" href="imagedata.html#isValid" status="active" access="public" location="ImageData.h" filepath="/home/runner/work/QImageCache/QImageCache/src/ImageData.h" lineno="60" documented="true" meta="plain" const="true" type="bool" signature="bool isValid() const"/>
+        </struct>
+        <header name="ImageData.h &lt;ImageData.h&gt;" href="imagedata-h-imagedata-h.html" status="active" location="ImageData.h" filepath="/home/runner/work/QImageCache/QImageCache/src/ImageData.h" lineno="30" documented="true" module="QImageCache" brief="Contains downloaded image data used by QImageCache" title="ImageData.h &lt;ImageData.h&gt;" fulltitle="ImageData.h &lt;ImageData.h&gt;" subtitle=""/>
+        <module name="QImageCache" href="qimagecache-module.html" status="active" location="QImageCache.h" filepath="/home/runner/work/QImageCache/QImageCache/src/QImageCache.h" lineno="32" documented="true" seen="true" title="QImageCache C++ Classes" brief="URL-keyed image disk cache for Qt applications"/>
+    </namespace>
+</INDEX>

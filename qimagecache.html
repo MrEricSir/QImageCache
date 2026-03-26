@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- QImageCache.h -->
+  <meta name="description" content="Static class for caching images downloaded from the web to disk.">
+  <title>QImageCache Class | QImageCache 1.0.0</title>
+     <link rel="stylesheet" type="text/css" href="style/offline.css" /> </head>
+<body>
+<li><a href="qimagecache-module.html" translate="no">QImageCache</a></li>
+<li>QImageCache</li>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+<li class="level2"><a href="#typical-workflow">Typical workflow</a></li>
+<li class="level2"><a href="#cache-eviction">Cache eviction</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">QImageCache Class</h1>
+<!-- $$$QImageCache-brief -->
+<p>Static class for caching images downloaded from the web to disk. <a href="#details">More...</a></p>
+<!-- @@@QImageCache -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;QImageCache&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="qimagecache-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="qimagecache.html#cacheDir" translate="no">cacheDir</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="qimagecache.html#evictOlderThan" translate="no">evictOlderThan</a></b>(const QDateTime &amp;<i>cutoff</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="qimagecache.html#saveImage" translate="no">saveImage</a></b>(const QUrl &amp;<i>url</i>, const ImageData &amp;<i>imageData</i>)</td></tr>
+</table></div>
+<!-- $$$QImageCache-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>QImageCache stores image files in QStandardPaths::CacheLocation/imagecache, using a truncated SHA-256 hash of the source URL as the filename. This makes it easy to serve cached images from a local web server or load them directly from disk.</p>
+<p>All methods are static and thread-safe for independent URLs. No instance needs to be created.</p>
+<h3 id="typical-workflow">Typical workflow</h3>
+<pre class="cpp" translate="no"><span class="comment">// Build an ImageData object from downloaded bytes.</span>
+ImageData data;
+data<span class="operator">.</span>image <span class="operator">=</span> downloadedImage;
+data<span class="operator">.</span>rawData <span class="operator">=</span> downloadedBytes;
+data<span class="operator">.</span>mimeType <span class="operator">=</span> <span class="string">&quot;image/jpeg&quot;</span>;
+
+<span class="comment">// Cache it. Returns a bare filename like &quot;a1b2c3d4e5f60718.jpeg&quot;.</span>
+<span class="type">QString</span> filename <span class="operator">=</span> <span class="type"><a href="qimagecache.html" translate="no">QImageCache</a></span><span class="operator">::</span>saveImage(sourceUrl<span class="operator">,</span> data);
+
+<span class="comment">// Later, serve it from cacheDir():</span>
+<span class="type">QString</span> fullPath <span class="operator">=</span> <span class="type"><a href="qimagecache.html" translate="no">QImageCache</a></span><span class="operator">::</span>cacheDir() <span class="operator">+</span> <span class="string">&quot;/&quot;</span> <span class="operator">+</span> filename;</pre>
+<h3 id="cache-eviction">Cache eviction</h3>
+<p>Call <a href="qimagecache.html#evictOlderThan" translate="no">evictOlderThan</a>() periodically to remove stale files:</p>
+<pre class="cpp" translate="no"><span class="type">QDateTime</span> cutoff <span class="operator">=</span> <span class="type">QDateTime</span><span class="operator">::</span>currentDateTime()<span class="operator">.</span>addDays(<span class="operator">-</span><span class="number">30</span>);
+<span class="type">int</span> removed <span class="operator">=</span> <span class="type"><a href="qimagecache.html" translate="no">QImageCache</a></span><span class="operator">::</span>evictOlderThan(cutoff);</pre>
+</div>
+<p><b>See also </b><a href="imagedata.html" translate="no">ImageData</a>.</p>
+<!-- @@@QImageCache -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$cacheDir[overload1]$$$cacheDir -->
+<h3 class="fn" translate="no" id="cacheDir"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> QImageCache::<span class="name">cacheDir</span>()</h3>
+<p>Returns the absolute path to the image cache directory, creating it if it does not exist.</p>
+<p>The directory is located at <code translate="no">QStandardPaths::CacheLocation/imagecache</code>.</p>
+<!-- @@@cacheDir -->
+<!-- $$$evictOlderThan[overload1]$$$evictOlderThanconstQDateTime& -->
+<h3 class="fn" translate="no" id="evictOlderThan"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> QImageCache::<span class="name">evictOlderThan</span>(const <span class="type">QDateTime</span> &amp;<i>cutoff</i>)</h3>
+<p>Deletes cached image files whose modification time is older than <i translate="no">cutoff</i>.</p>
+<p>Returns the number of files deleted.</p>
+<!-- @@@evictOlderThan -->
+<!-- $$$saveImage[overload1]$$$saveImageconstQUrl&constImageData& -->
+<h3 class="fn" translate="no" id="saveImage"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> QImageCache::<span class="name">saveImage</span>(const <span class="type">QUrl</span> &amp;<i>url</i>, const <span class="type"><a href="imagedata.html" translate="no">ImageData</a></span> &amp;<i>imageData</i>)</h3>
+<p>Saves <i translate="no">imageData</i> to the cache using <i translate="no">url</i> as the hash key.</p>
+<p>If the file already exists on disk the write is skipped. Returns a bare filename such as <code translate="no">&quot;a1b2c3d4e5f60718.jpeg&quot;</code> on success, or an empty string if <i translate="no">imageData</i> is invalid or the write fails.</p>
+<!-- @@@saveImage -->
+</div>
+</body>
+</html>
